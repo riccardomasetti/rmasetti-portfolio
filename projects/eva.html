@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EVA | Riccardo Masetti</title>
+    <title>eva: continuous learning for stem students | Riccardo Masetti</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="../style.css?v=20261025-13" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,37 +27,116 @@
                         <i data-feather="arrow-left" style="width: 18px; height: 18px;"></i> Back to Projects
                     </a>
                     <div class="text-center">
-                        <h1 class="display-4 fw-bold mb-3 section-title">EVA</h1>
+                        <h1 class="display-4 fw-bold section-title">eva: continuous learning for stem students</h1>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Project Content -->
-    <section class="project-detail-content">
-        <div class="container">
+    <main class="project-detail-content">
+        <article class="container">
             <div class="row">
-                <div class="col-lg-8 mx-auto text-center py-5">
+                <div class="col-lg-8 mx-auto">
+                    <img src="../media/projects/eva/cover-banner.webp" class="img-fluid rounded d-block w-100 mb-4"
+                        width="1440" height="320" alt="eva logo on a purple background">
                     <div class="project-detail-section">
-                        <div class="mb-4">
-                            <i data-feather="tool" style="width: 64px; height: 64px;" class="text-muted"></i>
-                        </div>
-                        <h2>Under Development</h2>
-                        <p class="lead text-muted mt-3">
-                            This project is currently under development. Detailed information and screenshots will be
-                            added once the project is finished.
-                        </p>
-                        <div class="project-actions">
-                            <a href="../projects.html" class="btn btn-outline-secondary project-back-link">
-              <i data-feather="arrow-left" aria-hidden="true"></i> Back to All Projects
-            </a>
-                        </div>
+                        <p class="lead">This article walks through some of the main steps in building eva, my first attempt to turn a real problem into a commercial product. Together with Pietro Carrucciu and Matteo Minotti, I set out to help STEM students practise for exams throughout the term using their own course materials.</p>
+                        <p>We spent about a year working on eva. We studied the research on how students learn and prepare for exams, surveyed 714 students at Politecnico di Milano, and analysed the market and competing products. In parallel, we explored how to validate the idea, position the product, reach students, and build a viable business around it. On the technical side, we chose the stack and turned the design into a working prototype.</p>
+                        <p>We eventually decided to stop. After looking closely at the competition, the cost of running and maintaining the product, and how difficult it would be to acquire student users, we decided against taking eva to market.</p>
+                        <p>I still consider eva one of the most important experiences I’ve had so far, because it taught me to think about a product end to end and to weigh engineering decisions alongside questions about the market, how to reach students, and what it would cost to serve them. It was also where I developed much of my practical experience as an AI engineer, building a pipeline that parsed and embedded uploaded documents, implementing semantic search over those documents, and designing how a language model could use the retrieved passages to generate exam questions grounded in course material. That combination of product and engineering work is why I wanted to write about eva, even though a short article can only capture a fraction of the ideas we explored, the experiments we ran, and what we learned through trial and error over that year. Looking back, it was often the things we got wrong that taught me the most.</p>
+                        <p class="mb-0">The project also led to a paper published at IEEE EDUCON 2026. <a href="https://ieeexplore.ieee.org/document/11574447">Read the paper</a>.</p>
                     </div>
+
+                    <section class="project-detail-section">
+                        <h2>Problem</h2>
+                        <p>The problem we wanted to tackle was clear to us from the start. As STEM students, we knew what it was like to spend weeks studying a subject and only discover, when we sat down with a past exam, that we couldn’t apply what we’d learned to a problem we hadn’t seen before. By then, there was often little time left to work on the topics we were struggling with.</p>
+                        <p>We wanted to see how common this was beyond our own experience, so we reviewed the literature on study habits and surveyed 714 students at Politecnico di Milano. The research pointed to spaced practice and self-testing as effective ways to learn, while 64.9% of the students we surveyed reported cramming for at least one exam. That was the problem we built eva around. We wanted to make regular practice easier by turning the materials students already studied from into exam-style exercises they could use throughout the term.</p>
+                    </section>
+
+                    <section class="project-detail-section">
+                        <h2>The product</h2>
+                        <p>eva is a web app designed to help university STEM students prepare for exams throughout the term. The idea was to turn lecture notes, exercise sheets, and past exams into short practice tests that would show students which topics they understood and which they needed to revisit.</p>
+                        <p>We designed eva around a workspace for each course. A student taking Calculus I could create a project, upload lecture notes, exercise sheets, and past exams, then choose the topics and materials for a practice session. The calendar let students plan recurring sessions across their courses, while the workspace also gave them a place to start a session on a topic they wanted to revisit that day.</p>
+                        <p>Within a session, eva would generate a short test from the selected material. A student might answer a multiple-choice question to check a definition, explain a concept in their own words, and then work through a problem in the style of a past exam. After submitting the test, they would review their answers and use the feedback to decide what to study next. The progress view was designed to show which topics they had covered over time and how their scores compared with how prepared they had felt.</p>
+                        <div class="row g-3 mb-4">
+                            <figure class="figure col-md-6 mb-0">
+                                <a href="../media/projects/eva/workspace-concept.webp"><img src="../media/projects/eva/workspace-concept.webp" class="figure-img img-fluid rounded border" width="597" height="601" alt="Design mockup showing course projects and a study calendar" loading="lazy"></a>
+                            </figure>
+                            <figure class="figure col-md-6 mb-0">
+                                <a href="../media/projects/eva/progress-concept.webp"><img src="../media/projects/eva/progress-concept.webp" class="figure-img img-fluid rounded border" width="642" height="563" alt="Design mockup comparing test scores with students’ self-assessments over time" loading="lazy"></a>
+                            </figure>
+                        </div>
+                        <p>From the dashboard, students could upload PDFs, check their processing status, and reopen saved documents. Searching for a topic brought up matching passages alongside the documents they came from.</p>
+                        <figure class="figure d-block mb-0">
+                            <a href="../media/projects/eva/dashboard.webp"><img src="../media/projects/eva/dashboard.webp" class="figure-img img-fluid rounded border" width="1600" height="841" alt="The eva dashboard with PDF upload, document search and a saved document list" loading="lazy"></a>
+                        </figure>
+                        <p>The images above show eva’s early designs and a working demo of the product.</p>
+                    </section>
+
+                    <section class="project-detail-section">
+                        <h2>Technical architecture</h2>
+                        <p>We split eva into a <strong>React and Vite frontend</strong>, a <strong>Python API built with Django REST Framework</strong>, and a <strong>PostgreSQL database with pgvector</strong>. Docker kept the web server, database, Redis broker, and processing worker in separate services. Django ran under Gunicorn, and both Django and the worker could open PDFs from the same mounted media directory.</p>
+                        <figure class="figure d-block mb-4">
+                            <a href="../media/projects/eva/architecture.webp"><img src="../media/projects/eva/architecture.webp" class="figure-img img-fluid rounded border mb-0" width="1248" height="448" alt="Three-tier architecture diagram connecting React, Django REST Framework, and PostgreSQL with pgvector" loading="lazy"></a>
+                        </figure>
+
+                        <div class="border-top pt-4 mb-4">
+                            <h3 class="h4 mb-3">Upload and background processing</h3>
+                            <p>React sent the PDF as a multipart upload with the student’s bearer token. Django saved the original in media storage under a generated filename and created a PostgreSQL record with its owner, original name, storage path, size, and status. The API used the same record to list the student’s documents and serve the original PDF when they reopened it.</p>
+                            <div class="bg-light border rounded-3 p-3 p-md-4">
+                                <h4 class="h6 fw-bold mb-2">Why we used Celery</h4>
+                                <p class="mb-0">Parsing a PDF and generating an embedding for each passage can take much longer than saving the upload, especially for large course packs. We kept that work out of Django’s request handlers. The API put a job containing the document ID on a Redis queue, and a Celery worker opened and processed the file separately. The upload could return as soon as the PDF was saved, while the dashboard checked the document record for status changes. That also meant worker capacity could be increased independently of the web server.</p>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-4 mb-4">
+                            <h3 class="h4 mb-3">Document indexing</h3>
+                            <ol class="ps-4 mb-3">
+                                <li class="mb-2"><strong>Parse and chunk.</strong> The worker used Unstructured to extract content from the PDF, grouped adjacent text into passages, and kept the source page information. Tables and images were recorded separately from the text used in search.</li>
+                                <li class="mb-2"><strong>Embed.</strong> Sentence Transformers ran <code>all-MiniLM-L6-v2</code> on each text passage to produce a normalised 384-dimensional vector.</li>
+                                <li><strong>Store and update status.</strong> Each row linked back to the uploaded PDF and contained the passage text, page metadata, and an embedding in a pgvector column. The worker marked the document ready after writing the chunks, or failed if processing raised an error.</li>
+                            </ol>
+                            <figure class="figure d-block mb-0">
+                                <a href="../media/projects/eva/document-indexing.webp"><img src="../media/projects/eva/document-indexing.webp" class="figure-img img-fluid rounded border mb-0" width="1208" height="326" alt="Document indexing diagram showing PDF ingestion, chunking, embedding, and database storage" loading="lazy"></a>
+                            </figure>
+                        </div>
+
+                        <div class="border-top pt-4 mb-4">
+                            <h3 class="h4 mb-3">Semantic search with source references</h3>
+                            <div class="row g-3 align-items-start">
+                                <div class="col-md-7">
+                                    <p>The search API encoded the student’s query with the same model used for the documents. It filtered to text passages from the student’s processed PDFs and used pgvector to rank them by Euclidean distance. The response contained the two closest passages, each with its text, filename, and page number.</p>
+                                    <p class="mb-0">For example, searching for page and block management in SSDs returned passages from pages 7 and 6 of one lecture PDF. Those references let students trace a match back to the original notes and gave us a way to inspect the evidence available for question generation.</p>
+                                </div>
+                                <figure class="figure col-md-5 mb-0">
+                                    <a href="../media/projects/eva/search-demo.webp"><img src="../media/projects/eva/search-demo.webp" class="figure-img img-fluid rounded border mb-0" width="680" height="652" alt="eva search interface showing two matched lecture passages with source filenames and page numbers" loading="lazy"></a>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-4">
+                            <h3 class="h4 mb-3">From retrieval to exam generation</h3>
+                            <div class="row g-3 align-items-start">
+                                <div class="col-md-7">
+                                    <p>The search API supplied the retrieval stage of a <strong>retrieval-augmented generation (RAG)</strong> workflow. The proposed generator would use passages from lecture notes for the subject matter and examples from past exams for the format and difficulty. A language model would use that context to draft new exercises and return structured output that React could render as multiple-choice questions, open responses, or worked problems.</p>
+                                </div>
+                                <figure class="figure col-md-5 mb-0">
+                                    <a href="../media/projects/eva/test-generation.webp"><img src="../media/projects/eva/test-generation.webp" class="figure-img img-fluid rounded border mb-0" width="610" height="449" alt="Proposed test generation diagram combining the student query, note passages, and exam examples into a prompt for structured output" loading="lazy"></a>
+                                </figure>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="project-detail-section">
+                        <h2>Conclusion</h2>
+                        <p>We brought eva to a close after about a year, with a working prototype and a published paper. Development stopped before we implemented practice-test generation and formatting. What stays with me is how much the work changed once we tried to turn a problem we knew as students into a product other people would use. Building the prototype taught me what we could make work technically, while studying the market and the cost of running it gave us the context to decide whether to take it further.</p>
+                        <p>There’s still a lot I want to build, and eva was where I started.</p>
+                    </section>
                 </div>
             </div>
-        </div>
-    </section>
+        </article>
+    </main>
 
     <!-- Footer Placeholder -->
     <div id="footer-placeholder"></div>

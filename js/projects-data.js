@@ -34,16 +34,14 @@ const projectsData = [
     private: true
   },
   {
-    title: "eva - continuous learning for STEM students",
+    title: "eva — continuous learning for STEM students",
     category: "web",
     icon: "code",
-    technologies: "Django • Python • Web App • RAG • LLMs • Docker",
-    description: "eva is an AI-powered application that aims to improve the way students prepare for university exams.\n\nIt exploits RAG techniques and LLMs to generate tests based on students' notes, following the exam format, so that testing can be highly effective.\n\nThe project is currently part of the Switch2Product competition at Politecnico di Milano, and it is being carried on with my cofounders Pietro Carrucciu and Matteo Minotti.\n\nMore details will follow.",
+    technologies: "React • Django REST Framework • PostgreSQL • pgvector • Celery • Redis • Docker",
+    description: "My first startup attempt, co-founded with Pietro Carrucciu and Matteo Minotti. We built a prototype that indexed students’ PDFs and retrieved relevant passages for exam practice, and published the research behind the product at IEEE EDUCON 2026.",
     detailPage: "projects/eva.html",
     githubLink: "",
-    featured: false,
-    hidden: true,
-    underDevelopment: true
+    featured: false
   },
   {
     title: "UWB Multi-Person Localization",
