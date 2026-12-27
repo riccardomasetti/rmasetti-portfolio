@@ -29,9 +29,9 @@ const publicationsData = [
     year: "2026",
     conference: "IEEE EMBC",
     venue: "IEEE Engineering in Medicine and Biology Conference",
-    status: "Accepted",
-    statusNote: "Accepted, not yet published",
-    href: "projects/variant-classification.html",
-    linkLabel: "View research project"
+    status: "Published",
+    href: "https://ieeexplore.ieee.org/document/11836510/",
+    linkLabel: "Read paper",
+    external: true
   }
 ];
